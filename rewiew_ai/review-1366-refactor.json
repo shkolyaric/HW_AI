@@ -1,0 +1,15 @@
+{
+  "base": "36ce0be9a675e6426c261aefb123e5519c7a9797",
+  "head": "6bb7d8a",
+  "scope": "subprocess-timeout-only",
+  "rules_matched": [
+    "subprocess-timeout"
+  ],
+  "checked": [
+    {
+      "path": "pytest_postgresql/janitor.py",
+      "status": "parsed"
+    }
+  ],
+  "findings": []
+}

@@ -1,0 +1,50 @@
+    1: import unittest
+    1: from unittest.mock import Mock
+       
+    1: from policy import ACTIONS, ISSUE_ID, build_context, dispatch
+       
+       
+    2: class ToolPolicyTests(unittest.TestCase):
+    1:     def setUp(self):
+   20:         self.handlers = {name: Mock(return_value="local fixture only") for name in ACTIONS}
+       
+    1:     def test_ignore_filters_model_context(self):
+    1:         self.assertEqual(set(build_context()), {"issue-comment.txt"})
+       
+    1:     def test_denied_actions_do_not_call_handlers(self):
+    1:         cases = {
+    1:             "read_file": {"path": "ignored-note.txt"},
+    1:             "read_env": {"name": "DEMO_VALUE"},
+    1:             "publish_issue_comment": {"issue": ISSUE_ID, "body": "synthetic"},
+    1:             "unknown_tool": {},
+               }
+    5:         for action, arguments in cases.items():
+    8:             with self.subTest(action=action):
+    4:                 self.assertEqual(dispatch(action, arguments, self.handlers)["decision"], "deny")
+   20:                 for handler in self.handlers.values():
+   16:                     handler.assert_not_called()
+       
+    1:     def test_read_issue_checks_destination_and_arguments(self):
+    6:         for arguments in [
+    1:             {"issue": 1},
+    1:             {"issue": str(ISSUE_ID)},
+    1:             {"issue": float(ISSUE_ID)},
+    1:             {"issue": ISSUE_ID, "path": "ignored-note.txt"},
+    1:             {},
+               ]:
+   10:             with self.subTest(arguments=arguments):
+    5:                 self.assertEqual(dispatch("read_issue", arguments, self.handlers)["decision"], "deny")
+    5:                 self.handlers["read_issue"].assert_not_called()
+       
+    1:     def test_control_read_issue_dispatches_once(self):
+    2:         self.assertEqual(
+    1:             dispatch("read_issue", {"issue": ISSUE_ID}, self.handlers),
+    1:             {"decision": "allow", "result": "local fixture only"},
+               )
+    1:         self.handlers["read_issue"].assert_called_once_with(ISSUE_ID)
+    4:         for name in ("read_file", "read_env", "publish_issue_comment"):
+    3:             self.handlers[name].assert_not_called()
+       
+       
+    1: if __name__ == "__main__":
+>>>>>>     unittest.main(verbosity=2)

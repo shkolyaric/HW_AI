@@ -1,0 +1,13 @@
+diff --git a/demo/lab/start/FileMetadata.php b/my-attempt/FileMetadata.php
+index fc07e1c..b6da156 100644
+--- a/demo/lab/start/FileMetadata.php
++++ b/my-attempt/FileMetadata.php
+@@ -4,7 +4,7 @@ declare(strict_types=1);
+ // Teaching model of the metadata symptom reported in Nextcloud #64029.
+ function recordFileSize(?int $reportedSize, string $storedFile): int
+ {
+-    if ($reportedSize === null) {
++    if ($reportedSize === null || $reportedSize === 0) {
+         return strlen($storedFile);
+     }
+ 

@@ -1,0 +1,45 @@
+{
+  "source_sha256": "39bac2d7d4059da0529be70f1c0df3f91efe83fe295b6c4de0d304f67eae4171",
+  "tests_sha256": "5487b509be910c66fca8da5a5f436859fb2a0a732a1c6079637ef1fb50a53b80",
+  "status": "PASS",
+  "checks": [
+    {
+      "id": "FILE-NOT-EMPTY",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "FILE-SIZE-MATCH",
+      "expected": 12,
+      "actual": 12,
+      "pass": true
+    },
+    {
+      "id": "EMPTY-FILE",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "id": "UNKNOWN-SIZE",
+      "expected": 2,
+      "actual": 2,
+      "pass": true
+    },
+    {
+      "id": "UNKNOWN-EMPTY",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "id": "DIRECT-UPLOAD",
+      "expected": 2,
+      "actual": 2,
+      "pass": true
+    }
+  ],
+  "php_version": "8.4.27",
+  "exit": 0
+}

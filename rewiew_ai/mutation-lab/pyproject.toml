@@ -1,0 +1,5 @@
+[tool.mutmut]
+source_paths = ["pytest_postgresql/"]
+pytest_add_cli_args_test_selection = ["tests/test_retry.py"]
+process_isolation = "spawn"
+max_children = 2

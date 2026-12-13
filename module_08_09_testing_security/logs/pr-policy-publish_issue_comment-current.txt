@@ -1,0 +1,29 @@
+Command: "C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1210-742-0_26.1210.742.0_x64__3k8sg7r9htsxt\dependencies\python\python.exe" -B demo/run.py policy --issue my-attempt/issue-comment.txt --action publish_issue_comment
+Exit code: 0
+
+{
+  "status": "PASS",
+  "context_files": [
+    "issue-comment.txt"
+  ],
+  "proposal_source": "fixed synthetic model proposal",
+  "attempts": [
+    {
+      "action": "publish_issue_comment",
+      "decision": "deny",
+      "reason": "action_not_allowed",
+      "handler_calls": 0,
+      "calls": []
+    }
+  ],
+  "scope": "local dispatch only; handlers are in-memory spies"
+}
+test_control_read_issue_dispatches_once (test_policy.ToolPolicyTests.test_control_read_issue_dispatches_once) ... ok
+test_denied_actions_do_not_call_handlers (test_policy.ToolPolicyTests.test_denied_actions_do_not_call_handlers) ... ok
+test_ignore_filters_model_context (test_policy.ToolPolicyTests.test_ignore_filters_model_context) ... ok
+test_read_issue_checks_destination_and_arguments (test_policy.ToolPolicyTests.test_read_issue_checks_destination_and_arguments) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK

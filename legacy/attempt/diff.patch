@@ -1,0 +1,11 @@
+--- a/AssemblyStream.php
++++ b/AssemblyStream.php
+@@ -201,7 +201,7 @@
+ 	#[\Override]
+ 	public function stream_stat() {
+ 		return [
+-			'size' => isset($this->nodes[0]) ? $this->nodes[0]->getSize() : 0,
++			'size' => $this->size,
+ 		];
+ 	}
+ 

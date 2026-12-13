@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="420" viewBox="0 0 1050 420" role="img" aria-labelledby="title desc">
+<title id="title">DRAFT: контекст загрузки и наблюдения размера</title>
+<desc id="desc">Клиент отправляет части и MOVE в Nextcloud. Пунктиром показаны неуточнённые связи записи с объектом S3 и метаданными filecache. Данные основаны на сообщении автора issue, ошибка самостоятельно не воспроизведена.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#34445a"/></marker></defs>
+<rect width="1050" height="420" fill="#fff"/><text x="30" y="35" font-family="Arial,sans-serif" font-size="20" font-weight="bold" fill="#17283d">DRAFT · Наблюдаемый сценарий загрузки v1</text>
+<rect x="245" y="65" width="545" height="220" rx="12" fill="#f2f6fb" stroke="#70859c" stroke-width="2"/><text x="265" y="92" font-family="Arial,sans-serif" font-size="16" font-weight="bold" fill="#17283d">Nextcloud</text>
+<rect x="35" y="140" width="130" height="65" rx="8" fill="#eef5ff" stroke="#557ca5"/><text x="100" y="177" text-anchor="middle" font-family="Arial,sans-serif" font-size="16">Клиент</text>
+<rect x="275" y="135" width="145" height="75" rx="8" fill="#fff" stroke="#557ca5"/><text x="347" y="165" text-anchor="middle" font-family="Arial,sans-serif" font-size="15"><tspan x="347">DAV: части</tspan><tspan x="347" dy="20">и MOVE</tspan></text>
+<rect x="480" y="125" width="170" height="95" rx="8" fill="#fff" stroke="#557ca5"/><text x="565" y="153" text-anchor="middle" font-family="Arial,sans-serif" font-size="14"><tspan x="565">Обработка записи</tspan><tspan x="565" dy="20">детали не</tspan><tspan x="565" dy="20">установлены</tspan></text>
+<rect x="675" y="135" width="95" height="75" rx="8" fill="#fff" stroke="#557ca5"/><text x="722" y="165" text-anchor="middle" font-family="Arial,sans-serif" font-size="14"><tspan x="722">Метаданные</tspan><tspan x="722" dy="20">filecache</tspan></text>
+<rect x="850" y="135" width="160" height="75" rx="18" fill="#eef5ff" stroke="#557ca5"/><text x="930" y="165" text-anchor="middle" font-family="Arial,sans-serif" font-size="15"><tspan x="930">S3 primary</tspan><tspan x="930" dy="20">объект</tspan></text>
+<path d="M165 172 H275 M420 172 H480" fill="none" stroke="#34445a" stroke-width="2" marker-end="url(#arrow)"/><path d="M650 172 H675 M565 220 V258 H930 V210" fill="none" stroke="#34445a" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+<text x="200" y="158" text-anchor="middle" font-family="Arial,sans-serif" font-size="12">части; MOVE</text><text x="668" y="240" font-family="Arial,sans-serif" font-size="12">запись: детали не установлены</text>
+<text x="35" y="320" font-family="Arial,sans-serif" font-size="14" fill="#17283d">S-001, сообщение автора: объект — 20 971 520 байтов, filecache — 0; самостоятельно не воспроизведено.</text>
+<text x="35" y="347" font-family="Arial,sans-serif" font-size="14" fill="#17283d">B-001/B-002: момент и контракт метаданных. B-003: к какому этапу относится fstat 10 MiB?</text>
+<text x="35" y="382" font-family="Arial,sans-serif" font-size="13" fill="#52657a">Пунктир: связь показана схематично, её механизм и контракт не согласованы. Это не архитектура исправления.</text>
+</svg>

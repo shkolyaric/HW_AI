@@ -1,0 +1,10 @@
+--- a/demo/sources/upstream/lib/private/Files/ObjectStore/ObjectStoreStorage.php
++++ b/demo/sources/upstream/lib/private/Files/ObjectStore/ObjectStoreStorage.php
+@@ -504,7 +504,6 @@
+ 				'permissions' => Constants::PERMISSION_ALL - Constants::PERMISSION_CREATE,
+ 			];
+ 		}
+-		// update stat with new data
+ 		$mTime = time();
+ 		$stat['size'] = (int)$size;
+ 		$stat['mtime'] = $mTime;

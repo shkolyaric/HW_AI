@@ -1,0 +1,60 @@
+{
+  "exit_code": 1,
+  "result": {
+    "status": "FAIL",
+    "php_version": "8.4.27",
+    "mode": "delta",
+    "checks": [
+      {
+        "id": "payload_bytes",
+        "actual": 20971520,
+        "expected": 20971520,
+        "pass": true
+      },
+      {
+        "id": "payload_sha256",
+        "actual": "51a179c6f2c2566e5c15489825fa40d5767ff18abfeb1d031ada8dd8c05d7a25",
+        "expected": "51a179c6f2c2566e5c15489825fa40d5767ff18abfeb1d031ada8dd8c05d7a25",
+        "pass": true
+      },
+      {
+        "id": "cursor_after_read",
+        "actual": 20971520,
+        "expected": 20971520,
+        "pass": true
+      },
+      {
+        "id": "seek_across_boundary",
+        "actual": "cDEF",
+        "expected": "cDEF",
+        "pass": true
+      },
+      {
+        "id": "two_chunks_stat_bytes",
+        "actual": 10485760,
+        "expected": 20971520,
+        "pass": false
+      },
+      {
+        "id": "unequal_chunks_stat_bytes",
+        "actual": 3,
+        "expected": 7,
+        "pass": false
+      },
+      {
+        "id": "single_chunk_stat_bytes",
+        "actual": 5,
+        "expected": 5,
+        "pass": true
+      },
+      {
+        "id": "empty_chunk_stat_bytes",
+        "actual": 0,
+        "expected": 0,
+        "pass": true
+      }
+    ],
+    "scope": "Isolated actual AssemblyStream class with teaching test doubles; no Nextcloud/S3/CI"
+  },
+  "stderr": ""
+}

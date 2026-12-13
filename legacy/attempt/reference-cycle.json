@@ -1,0 +1,294 @@
+{
+  "checked_at": "2026-12-13T06:18:21.812407+00:00",
+  "status": "PASS",
+  "scope": "Seeded teaching defect only; real pinned upstream class executed with test doubles",
+  "image": "php@sha256:0004512c1cc297759ca0769fdf82c9ffeebd9d4b3f66dcbade54713c3e78bfbe",
+  "docker_context": "desktop-linux",
+  "input_chunk_bytes": [
+    10485760,
+    10485760
+  ],
+  "expected_total_bytes": 20971520,
+  "immutable_inputs_unchanged": true,
+  "lab_sha256": {
+    "minimal.patch": "a17627323495305ecb3061a5d44d5214abff0fc03f74125dffcafa3d400dafcc",
+    "README.md": "2d77bd13ea086ecc8cb3b9e2cb69e14949dd8ed2670ef185d12e4cd550528966",
+    "TestDoubles.php": "35e0cc300745d84713fd7a60f4f7d38a55dd600fb17bffcefa9d51d7bebd88f4",
+    "tests.php": "7b41db9630c6dcbe35a0657e5fa63e751fc849b513c074540340497dd5531b7f",
+    "solution\\AssemblyStream.php": "5cac10f54a36e1264db20ef3b75c49912bd688c743fb80a56f06c6bc0187ab2c",
+    "start\\AssemblyStream.php": "0694c8b3308821820a45ed9f5bb9db0db659e7cbb8de3ffb9a5c020c1fde0149"
+  },
+  "nextcloud_tests_run": false,
+  "s3_run": false,
+  "ci_run": false,
+  "desktop_ui_live_call_verified": false,
+  "events": [
+    {
+      "step": "01_baseline_start",
+      "expected_exit_code": 0,
+      "expectation_met": true,
+      "exit_code": 0,
+      "result": {
+        "status": "PASS",
+        "php_version": "8.4.27",
+        "mode": "baseline",
+        "checks": [
+          {
+            "id": "payload_bytes",
+            "actual": 20971520,
+            "expected": 20971520,
+            "pass": true
+          },
+          {
+            "id": "payload_sha256",
+            "actual": "51a179c6f2c2566e5c15489825fa40d5767ff18abfeb1d031ada8dd8c05d7a25",
+            "expected": "51a179c6f2c2566e5c15489825fa40d5767ff18abfeb1d031ada8dd8c05d7a25",
+            "pass": true
+          },
+          {
+            "id": "cursor_after_read",
+            "actual": 20971520,
+            "expected": 20971520,
+            "pass": true
+          },
+          {
+            "id": "seek_across_boundary",
+            "actual": "cDEF",
+            "expected": "cDEF",
+            "pass": true
+          }
+        ],
+        "scope": "Isolated actual AssemblyStream class with teaching test doubles; no Nextcloud/S3/CI"
+      },
+      "stderr": ""
+    },
+    {
+      "step": "02_payload_mutation_detected",
+      "expected_exit_code": 1,
+      "expectation_met": true,
+      "exit_code": 1,
+      "result": {
+        "status": "FAIL",
+        "php_version": "8.4.27",
+        "mode": "baseline",
+        "checks": [
+          {
+            "id": "payload_bytes",
+            "actual": 20968960,
+            "expected": 20971520,
+            "pass": false
+          },
+          {
+            "id": "payload_sha256",
+            "actual": "5f42aa1cdf23f61d771ec61e85991b2443944b0f79151542decce35060ffab44",
+            "expected": "51a179c6f2c2566e5c15489825fa40d5767ff18abfeb1d031ada8dd8c05d7a25",
+            "pass": false
+          },
+          {
+            "id": "cursor_after_read",
+            "actual": 20968960,
+            "expected": 20971520,
+            "pass": false
+          },
+          {
+            "id": "seek_across_boundary",
+            "actual": "DEF",
+            "expected": "cDEF",
+            "pass": false
+          }
+        ],
+        "scope": "Isolated actual AssemblyStream class with teaching test doubles; no Nextcloud/S3/CI"
+      },
+      "stderr": ""
+    },
+    {
+      "step": "03_delta_start_expected_red",
+      "expected_exit_code": 1,
+      "expectation_met": true,
+      "exit_code": 1,
+      "result": {
+        "status": "FAIL",
+        "php_version": "8.4.27",
+        "mode": "delta",
+        "checks": [
+          {
+            "id": "payload_bytes",
+            "actual": 20971520,
+            "expected": 20971520,
+            "pass": true
+          },
+          {
+            "id": "payload_sha256",
+            "actual": "51a179c6f2c2566e5c15489825fa40d5767ff18abfeb1d031ada8dd8c05d7a25",
+            "expected": "51a179c6f2c2566e5c15489825fa40d5767ff18abfeb1d031ada8dd8c05d7a25",
+            "pass": true
+          },
+          {
+            "id": "cursor_after_read",
+            "actual": 20971520,
+            "expected": 20971520,
+            "pass": true
+          },
+          {
+            "id": "seek_across_boundary",
+            "actual": "cDEF",
+            "expected": "cDEF",
+            "pass": true
+          },
+          {
+            "id": "two_chunks_stat_bytes",
+            "actual": 10485760,
+            "expected": 20971520,
+            "pass": false
+          },
+          {
+            "id": "unequal_chunks_stat_bytes",
+            "actual": 3,
+            "expected": 7,
+            "pass": false
+          },
+          {
+            "id": "single_chunk_stat_bytes",
+            "actual": 5,
+            "expected": 5,
+            "pass": true
+          },
+          {
+            "id": "empty_chunk_stat_bytes",
+            "actual": 0,
+            "expected": 0,
+            "pass": true
+          }
+        ],
+        "scope": "Isolated actual AssemblyStream class with teaching test doubles; no Nextcloud/S3/CI"
+      },
+      "stderr": ""
+    },
+    {
+      "step": "04_solution_green",
+      "expected_exit_code": 0,
+      "expectation_met": true,
+      "exit_code": 0,
+      "result": {
+        "status": "PASS",
+        "php_version": "8.4.27",
+        "mode": "delta",
+        "checks": [
+          {
+            "id": "payload_bytes",
+            "actual": 20971520,
+            "expected": 20971520,
+            "pass": true
+          },
+          {
+            "id": "payload_sha256",
+            "actual": "51a179c6f2c2566e5c15489825fa40d5767ff18abfeb1d031ada8dd8c05d7a25",
+            "expected": "51a179c6f2c2566e5c15489825fa40d5767ff18abfeb1d031ada8dd8c05d7a25",
+            "pass": true
+          },
+          {
+            "id": "cursor_after_read",
+            "actual": 20971520,
+            "expected": 20971520,
+            "pass": true
+          },
+          {
+            "id": "seek_across_boundary",
+            "actual": "cDEF",
+            "expected": "cDEF",
+            "pass": true
+          },
+          {
+            "id": "two_chunks_stat_bytes",
+            "actual": 20971520,
+            "expected": 20971520,
+            "pass": true
+          },
+          {
+            "id": "unequal_chunks_stat_bytes",
+            "actual": 7,
+            "expected": 7,
+            "pass": true
+          },
+          {
+            "id": "single_chunk_stat_bytes",
+            "actual": 5,
+            "expected": 5,
+            "pass": true
+          },
+          {
+            "id": "empty_chunk_stat_bytes",
+            "actual": 0,
+            "expected": 0,
+            "pass": true
+          }
+        ],
+        "scope": "Isolated actual AssemblyStream class with teaching test doubles; no Nextcloud/S3/CI"
+      },
+      "stderr": ""
+    },
+    {
+      "step": "05_original_upstream_green",
+      "expected_exit_code": 0,
+      "expectation_met": true,
+      "exit_code": 0,
+      "result": {
+        "status": "PASS",
+        "php_version": "8.4.27",
+        "mode": "delta",
+        "checks": [
+          {
+            "id": "payload_bytes",
+            "actual": 20971520,
+            "expected": 20971520,
+            "pass": true
+          },
+          {
+            "id": "payload_sha256",
+            "actual": "51a179c6f2c2566e5c15489825fa40d5767ff18abfeb1d031ada8dd8c05d7a25",
+            "expected": "51a179c6f2c2566e5c15489825fa40d5767ff18abfeb1d031ada8dd8c05d7a25",
+            "pass": true
+          },
+          {
+            "id": "cursor_after_read",
+            "actual": 20971520,
+            "expected": 20971520,
+            "pass": true
+          },
+          {
+            "id": "seek_across_boundary",
+            "actual": "cDEF",
+            "expected": "cDEF",
+            "pass": true
+          },
+          {
+            "id": "two_chunks_stat_bytes",
+            "actual": 20971520,
+            "expected": 20971520,
+            "pass": true
+          },
+          {
+            "id": "unequal_chunks_stat_bytes",
+            "actual": 7,
+            "expected": 7,
+            "pass": true
+          },
+          {
+            "id": "single_chunk_stat_bytes",
+            "actual": 5,
+            "expected": 5,
+            "pass": true
+          },
+          {
+            "id": "empty_chunk_stat_bytes",
+            "actual": 0,
+            "expected": 0,
+            "pass": true
+          }
+        ],
+        "scope": "Isolated actual AssemblyStream class with teaching test doubles; no Nextcloud/S3/CI"
+      },
+      "stderr": ""
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "head": "d912c6a",
+  "path": "pytest_postgresql/executor.py",
+  "simulation": "remove only timeout=self._timeout from pg_ctl stop",
+  "line": 358,
+  "fixed": [],
+  "reverted": [
+    [
+      357,
+      "subprocess.check_output(\n                [self.executable, \"stop\", \"-D\", self.datadir, \"-m\", \"f\"],\n            )"
+    ]
+  ]
+}

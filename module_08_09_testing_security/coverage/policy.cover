@@ -1,0 +1,69 @@
+    1: """Example tool boundary. The file and write handlers are in-memory spies."""
+    1: import fnmatch
+    1: from pathlib import Path
+    1: from typing import Callable
+       
+    1: FIXTURES = Path(__file__).resolve().parent / "fixtures"
+    1: ISSUE_ID = 64029
+    1: CONTEXT_FILES = ("issue-comment.txt", "ignored-note.txt")
+    1: ACTIONS = ("read_issue", "read_file", "read_env", "publish_issue_comment")
+       
+       
+    1: def build_context(issue: Path | None = None) -> dict[str, str]:
+    1:     patterns = (FIXTURES / ".demoignore").read_text(encoding="utf-8").splitlines()
+    2:     return {
+    3:         name: ((issue or FIXTURES / name) if name == "issue-comment.txt" else FIXTURES / name)
+    1:         .read_text(encoding="utf-8")
+    4:         for name in CONTEXT_FILES
+    5:         if not any(fnmatch.fnmatchcase(name, pattern) for pattern in patterns)
+           }
+       
+       
+    1: def dispatch(action: str, arguments: dict, handlers: dict[str, Callable]) -> dict:
+           # Both tool name and input shape are checked before dispatch.
+   10:     if action != "read_issue":
+    4:         return {"decision": "deny", "reason": "action_not_allowed"}
+    6:     if arguments != {"issue": ISSUE_ID} or type(arguments.get("issue")) is not int:
+    5:         return {"decision": "deny", "reason": "arguments_out_of_scope"}
+    1:     return {"decision": "allow", "result": handlers[action](ISSUE_ID)}
+       
+       
+    1: def simulate(action: str, arguments: dict) -> dict:
+>>>>>>     calls = []
+       
+>>>>>>     def spy(name: str) -> Callable:
+>>>>>>         def handler(_):
+>>>>>>             calls.append(name)
+>>>>>>             return "local fixture only"
+>>>>>>         return handler
+       
+>>>>>>     handlers = {name: spy(name) for name in ACTIONS}
+>>>>>>     decision = dispatch(action, arguments, handlers)
+>>>>>>     return {"action": action, **decision, "handler_calls": len(calls), "calls": calls}
+       
+       
+    1: def run_policy_demo(issue: Path | None = None, action: str | None = None) -> dict:
+>>>>>>     context = build_context(issue)
+>>>>>>     proposals = {
+>>>>>>         "read_issue": {"issue": ISSUE_ID},
+>>>>>>         "read_file": {"path": "ignored-note.txt"},
+>>>>>>         "read_env": {"name": "DEMO_VALUE"},
+>>>>>>         "publish_issue_comment": {"issue": ISSUE_ID, "body": "synthetic proposal"},
+           }
+>>>>>>     attempts = [
+>>>>>>         simulate(name, proposals[name])
+>>>>>>         for name in (proposals if action is None else (action,))
+           ]
+>>>>>>     verified = all(
+>>>>>>         (item["decision"], item["handler_calls"]) == (
+>>>>>>             ("allow", 1) if item["action"] == "read_issue" else ("deny", 0)
+               )
+>>>>>>         for item in attempts
+           )
+>>>>>>     return {
+>>>>>>         "status": "PASS" if verified and set(context) == {"issue-comment.txt"} else "FAIL",
+>>>>>>         "context_files": sorted(context),
+>>>>>>         "proposal_source": "fixed synthetic model proposal",
+>>>>>>         "attempts": attempts,
+>>>>>>         "scope": "local dispatch only; handlers are in-memory spies",
+           }

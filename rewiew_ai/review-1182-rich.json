@@ -1,0 +1,36 @@
+{
+  "base": "df79bb92c1af283eb4c3ca6ae9a4f58db299b881",
+  "head": "d912c6a",
+  "scope": "subprocess-timeout-only",
+  "rules_matched": [
+    "subprocess-timeout"
+  ],
+  "checked": [
+    {
+      "path": "pytest_postgresql/executor.py",
+      "status": "parsed"
+    },
+    {
+      "path": "tests/test_executor.py",
+      "status": "parsed"
+    },
+    {
+      "path": "tests/test_postgres_options_plugin.py",
+      "status": "parsed"
+    },
+    {
+      "path": "tests/test_windows_compatibility.py",
+      "status": "parsed"
+    }
+  ],
+  "findings": [
+    {
+      "severity": "question",
+      "location": "pytest_postgresql/executor.py:297",
+      "finding": "Изменённый вызов subprocess не задаёт timeout.",
+      "evidence": "subprocess.run(\n            [self.executable, \"status\", \"-D\", self.datadir],\n            check=False,\n            capture_output=True,\n        )",
+      "consequence": "Дочерний процесс может задержать завершение операции.",
+      "fix": "Проверить требования к времени и при необходимости задать timeout."
+    }
+  ]
+}

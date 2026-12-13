@@ -1,0 +1,23 @@
+@startuml
+' DRAFT: учебная схема наблюдения, не проект исправления
+left to right direction
+actor "Клиент" as client
+rectangle "Nextcloud\nзагрузка v1" as nc {
+  component "DAV: части и MOVE" as dav
+  component "Обработка записи\nдетали не установлены" as write
+  database "Метаданные\noc_filecache" as cache
+  dav --> write : завершение загрузки
+  write ..> cache : размер / момент?\nB-001, B-002
+}
+cloud "S3 primary storage\nобъект" as s3
+client --> dav : части; MOVE
+write ..> s3 : запись объекта\nдетали не установлены
+note bottom of cache
+  S-001: автор сообщает size = 0.
+  Самостоятельно не воспроизведено.
+end note
+note bottom of s3
+  S-001: автор сообщает 20 971 520 байтов.
+  F-003: fstat 10 MiB; этап не установлен (B-003).
+end note
+@enduml

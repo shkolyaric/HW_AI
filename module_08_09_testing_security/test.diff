@@ -1,0 +1,21 @@
+diff --git a/demo/practice_test.php b/my-attempt/practice_test.php
+index f63bf35..d95f6ae 100644
+--- a/demo/practice_test.php
++++ b/my-attempt/practice_test.php
+@@ -1,7 +1,12 @@
+ <?php
+ declare(strict_types=1);
+ 
+-// Copy this file before editing.
+-// Add FILE-SIZE-PRACTICE as a function returning [expected, actual].
+-// Obtain expected from the test file and actual through recordFileSize().
+-return [];
++return [
++    'FILE-SIZE-PRACTICE' => static function (): array {
++        $content = 'hello again';
++        $expected = strlen($content);
++        $actual = recordFileSize(0, $content);
++
++        return [$expected, $actual];
++    },
++];

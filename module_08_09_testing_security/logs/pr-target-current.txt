@@ -1,0 +1,8 @@
+Command: "C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1210-742-0_26.1210.742.0_x64__3k8sg7r9htsxt\dependencies\python\python.exe" -B demo/run.py check --source my-attempt/FileMetadata.php --tests my-attempt/practice_test.php --case FILE-SIZE-PRACTICE
+Exit code: 2
+
+{
+  "status": "ENVIRONMENT_OR_RUNNER_ERROR",
+  "reason": "[WinError 2] The system cannot find the file specified",
+  "exit": 2
+}

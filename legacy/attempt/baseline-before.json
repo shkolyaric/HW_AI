@@ -1,0 +1,36 @@
+{
+  "exit_code": 0,
+  "result": {
+    "status": "PASS",
+    "php_version": "8.4.27",
+    "mode": "baseline",
+    "checks": [
+      {
+        "id": "payload_bytes",
+        "actual": 20971520,
+        "expected": 20971520,
+        "pass": true
+      },
+      {
+        "id": "payload_sha256",
+        "actual": "51a179c6f2c2566e5c15489825fa40d5767ff18abfeb1d031ada8dd8c05d7a25",
+        "expected": "51a179c6f2c2566e5c15489825fa40d5767ff18abfeb1d031ada8dd8c05d7a25",
+        "pass": true
+      },
+      {
+        "id": "cursor_after_read",
+        "actual": 20971520,
+        "expected": 20971520,
+        "pass": true
+      },
+      {
+        "id": "seek_across_boundary",
+        "actual": "cDEF",
+        "expected": "cDEF",
+        "pass": true
+      }
+    ],
+    "scope": "Isolated actual AssemblyStream class with teaching test doubles; no Nextcloud/S3/CI"
+  },
+  "stderr": ""
+}

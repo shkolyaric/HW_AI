@@ -1,0 +1,15 @@
+{
+  "source_sha256": "cf9c968d3bb20ff8977113ca779599c98f1748158bf7288835f05e5cd7705c49",
+  "tests_sha256": "c25a782034ef278a1369c3616bf74a201df9d72b536c1459c71d7d92c734926a",
+  "status": "FAIL",
+  "checks": [
+    {
+      "id": "FILE-SIZE-PRACTICE",
+      "expected": 11,
+      "actual": 0,
+      "pass": false
+    }
+  ],
+  "php_version": "8.4.27",
+  "exit": 1
+}

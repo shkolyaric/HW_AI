@@ -1,0 +1,63 @@
+{
+    "tests_by_mangled_function_name": {
+        "pytest_postgresql.retry.x_retry": [
+            "tests/test_retry.py::test_retry_succeeds_after_failures",
+            "tests/test_retry.py::test_retry_unmatched_exception_propagates",
+            "tests/test_retry.py::test_retry_immediate_success",
+            "tests/test_retry.py::test_retry_timeout",
+            "tests/test_retry.py::test_retry_at_timeout_boundary_retries"
+        ],
+        "pytest_postgresql.retry.x_get_current_datetime": [
+            "tests/test_retry.py::test_retry_succeeds_after_failures",
+            "tests/test_retry.py::test_retry_unmatched_exception_propagates",
+            "tests/test_retry.py::test_retry_immediate_success",
+            "tests/test_retry.py::test_retry_async_unmatched_exception_propagates",
+            "tests/test_retry.py::test_retry_async_immediate_success",
+            "tests/test_retry.py::test_retry_async_succeeds_after_failures"
+        ],
+        "pytest_postgresql.retry.x_retry_async": [
+            "tests/test_retry.py::test_retry_async_succeeds_after_failures",
+            "tests/test_retry.py::test_retry_async_unmatched_exception_propagates",
+            "tests/test_retry.py::test_retry_async_at_timeout_boundary_retries",
+            "tests/test_retry.py::test_retry_async_immediate_success",
+            "tests/test_retry.py::test_retry_async_timeout"
+        ]
+    },
+    "duration_by_test": {
+        "tests/test_retry.py::test_retry_succeeds_after_failures": 0.00038779999886173755,
+        "tests/test_retry.py::test_retry_unmatched_exception_propagates": 0.00010969999857479706,
+        "tests/test_retry.py::test_retry_immediate_success": 5.5500000598840415e-05,
+        "tests/test_retry.py::test_retry_async_unmatched_exception_propagates": 0.00020539999968605116,
+        "tests/test_retry.py::test_retry_async_timeout": 0.000478300000395393,
+        "tests/test_retry.py::test_retry_async_at_timeout_boundary_retries": 0.00048769999921205454,
+        "tests/test_retry.py::test_retry_timeout": 0.00019329999850015156,
+        "tests/test_retry.py::test_retry_async_immediate_success": 0.00012739999874611385,
+        "tests/test_retry.py::test_retry_async_succeeds_after_failures": 0.0003309999992779922,
+        "tests/test_retry.py::test_retry_at_timeout_boundary_retries": 0.00032579999970039353
+    },
+    "stats_time": 0.15625,
+    "function_hashes": {
+        "pytest_postgresql.retry.x_retry": "b4e417b28dcd",
+        "pytest_postgresql.retry.x_retry_async": "713d0adca3be",
+        "pytest_postgresql.retry.x_get_current_datetime": "841c4fd5d83b"
+    },
+    "function_dependencies": {
+        "pytest_postgresql.retry.x_get_current_datetime": [
+            "pytest_postgresql.retry.x_retry"
+        ]
+    },
+    "config_fingerprint": {
+        "test_execution": "2e38e77b22c3",
+        "test_selection": "ddfadb707b6e",
+        "timeout": "d3052321fdc3",
+        "type_check": "2e38e77b22c3",
+        "mutant_generation": "2e38e77b22c3"
+    },
+    "watched_file_hashes": {
+        "pyproject.toml": "2943fae1340b"
+    },
+    "git_commit": null,
+    "test_file_hashes": {
+        "tests/test_retry.py": "a6ac083e4f47"
+    }
+}
